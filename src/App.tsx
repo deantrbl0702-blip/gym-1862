@@ -6711,7 +6711,7 @@ export default function App() {
                           })
                         ) : (
                           <div className="py-8 text-center flex flex-col items-center justify-center gap-2">
-                            <Bell className="w-8 h-8 text-zinc-850 stroke-[1.2]" />
+                            <Bell className="w-8 h-8 text-[#CCFF00] stroke-[1.2]" />
                             <span className="text-zinc-500 font-mono text-[9px] uppercase tracking-wider">Hộp thư hệ thống rỗng</span>
                           </div>
                         )}
@@ -6722,7 +6722,7 @@ export default function App() {
               </AnimatePresence>
             </div>
 
-            {/* 2. AVATAR WITH DROPDOWN: HỒ SƠ & CÀI ĐẶT CHỨC NĂNG CON */}
+            {/* 2. AVATAR WITH DROPDOWN: HỒ SƠ & CÀI ĐẶT CHỨC NƠNG CON */}
             <div className="relative">
               <button
                 type="button"
@@ -6766,7 +6766,9 @@ export default function App() {
                     >
                       {/* Compact user header */}
                       <div className="px-3 py-2.5 border-b border-white/5 mb-1.5 flex flex-col items-start gap-0.5">
-                        <span className="block text-[7.5px] font-mono tracking-widest text-[#CCFF00] font-black uppercase leading-tight italic animate-pulse">HỘI VIÊN CLASS_PLATINUM</span>
+                        <span className="block text-[7.5px] font-mono tracking-widest text-[#CCFF00] font-black uppercase leading-tight italic animate-pulse">
+                          {lang === 'vi' ? 'HỘI VIÊN CLASS_PLATINUM' : (lang === 'zh' ? 'PLATINUM 白金会员' : 'PLATINUM MEMBER')}
+                        </span>
                         <p className="text-[10.5px] font-black text-white uppercase truncate mt-0.5 w-full">{activeMemberData.fullName}</p>
                       </div>
 
@@ -6850,7 +6852,7 @@ export default function App() {
                             <div className="w-5.5 h-5.5 rounded-lg bg-red-950/10 flex items-center justify-center shrink-0 border border-red-500/10 group-hover:bg-red-500/20 group-hover:border-red-500/25 transition-colors">
                               <LogOut className="w-3 h-3 text-red-500 group-hover:text-red-400 transition-colors" />
                             </div>
-                            <span className="flex-1">Đăng xuất cổng</span>
+                            <span className="flex-1">{lang === 'vi' ? 'Đăng xuất cổng' : (lang === 'zh' ? '注销登录' : 'Logout')}</span>
                           </div>
                         </button>
                       </div>
@@ -6878,8 +6880,12 @@ export default function App() {
                 {/* Header Profile Greeting */}
                 <div className="flex justify-between items-center">
                   <div>
-                    <span className="block text-[9px] font-mono font-black text-[#CCFF00] uppercase tracking-widest italic animate-pulse">HỘI VIÊN CLASS_PLATINUM</span>
-                    <h3 className="text-xl font-black italic uppercase tracking-tighter text-white">XIN CHÀO, {activeMemberData.fullName.split(" ").slice(-1)[0]}!</h3>
+                    <span className="block text-[9px] font-mono font-black text-[#CCFF00] uppercase tracking-widest italic animate-pulse">
+                      {lang === 'vi' ? 'HỘI VIÊN CLASS_PLATINUM' : (lang === 'zh' ? 'PLATINUM 白金会员' : 'PLATINUM MEMBER')}
+                    </span>
+                    <h3 className="text-xl font-black italic uppercase tracking-tighter text-white">
+                      {lang === 'vi' ? `XIN CHÀO, ${activeMemberData.fullName.split(" ").slice(-1)[0]}!` : (lang === 'zh' ? `你好，${activeMemberData.fullName.split(" ").slice(-1)[0]}！` : `WELCOME BACK, ${activeMemberData.fullName.split(" ").slice(-1)[0].toUpperCase()}!`)}
+                    </h3>
                   </div>
                 </div>
 
@@ -6888,7 +6894,9 @@ export default function App() {
                   <div className="absolute top-0 right-0 w-44 h-44 bg-[#CCFF00]/5 blur-[40px] rounded-full pointer-events-none" />
                   <div className="flex items-start justify-between mb-4">
                     <div>
-                      <span className="text-[7.5px] font-mono text-zinc-500 uppercase tracking-widest block italic leading-none">THẺ SỐ HỘI VIÊN</span>
+                      <span className="text-[7.5px] font-mono text-zinc-500 uppercase tracking-widest block italic leading-none">
+                        {lang === 'vi' ? 'THÀNH VIÊN GYM' : (lang === 'zh' ? '电子会员卡' : 'DIGITAL MEMBERSHIP CARD')}
+                      </span>
                       <span className="text-sm font-black italic uppercase tracking-tight text-[#CCFF00]">FITGYM_PASS</span>
                     </div>
                     <span className="text-[10px] font-mono text-zinc-400 font-bold italic">#{activeMemberData.id.toString().padStart(4, '0')}</span>
@@ -6907,12 +6915,14 @@ export default function App() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-[12px] font-black italic uppercase truncate text-white block">{activeMemberData.fullName}</p>
-                        <p className="text-[9px] font-mono text-zinc-500 uppercase tracking-wider block mt-0.5">Mã số: {activeMemberData.memberCode || "MEM-001"}</p>
+                        <p className="text-[9px] font-mono text-zinc-500 uppercase tracking-wider block mt-0.5">
+                          {lang === 'vi' ? 'Mã số:' : (lang === 'zh' ? '卡号:' : 'Member ID:')} {activeMemberData.memberCode || "MEM-001"}
+                        </p>
                         <button 
                           onClick={() => !isUnregistered && setIsMobileDigitalCardOpen(true)}
                           className="text-[8.5px] font-mono font-black text-[#CCFF00] hover:underline uppercase block mt-1.5 cursor-pointer"
                         >
-                          [ KÍCH THƯỚC QR LỚN ]
+                          {lang === 'vi' ? '[ KÍCH THƯỚC QR LỚN ]' : (lang === 'zh' ? '[ 放大二维码 ]' : '[ VIEW LARGER QR ]')}
                         </button>
                       </div>
                     </div>
@@ -6935,14 +6945,23 @@ export default function App() {
                             if (res.ok) {
                               const checkinData = await res.json();
                               setCheckins(prev => [checkinData, ...prev]);
-                              addNotification("Quét cổng thành công! Chào mừng hội viên vào phòng Gym.", "success");
+                              addNotification(
+                                lang === 'vi' 
+                                  ? "Quét cổng thành công! Chào mừng hội viên vào phòng Gym." 
+                                  : (lang === 'zh' ? "扫码入门成功！欢迎来到健身房开始锻炼。" : "Gate scan successful! Welcome to the Gym."), 
+                                "success"
+                              );
                               
                               // Dispatch live notification
                               const checkinNotif = {
                                 id: Date.now(),
-                                title: "CỔNG CHẤP THUẬN: ĐIỂM DANH THÀNH CÔNG",
-                                body: `Hệ thống vừa duyệt quét mã QR vào cổng của bạn thành công lúc ${new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}. Hãy trải nghiệm buổi tập hiệu quả!`,
-                                time: "Vừa xong",
+                                title: lang === 'vi' ? "CỔNG CHẤP THUẬN: ĐIỂM DANH THÀNH CÔNG" : (lang === 'zh' ? "门禁授权：扫码进门成功" : "GATE APPROVED: ENTRY SUCCESSFUL"),
+                                body: lang === 'vi' 
+                                  ? `Hệ thống vừa duyệt quét mã QR vào cổng của bạn thành công lúc ${new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}. Hãy trải nghiệm buổi tập hiệu quả!` 
+                                  : (lang === 'zh' 
+                                    ? `系统已于 ${new Date().toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit", second: "2-digit" })} 成功批准您的扫码入门申请。祝您锻炼愉快！` 
+                                    : `The system successfully approved your entrance QR ticket at ${new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}. Have a great workout session!`),
+                                time: lang === 'vi' ? "Vừa xong" : (lang === 'zh' ? "刚刚" : "Just now"),
                                 type: "success",
                                 read: false
                               };
@@ -6951,18 +6970,26 @@ export default function App() {
                               fetchData(); // sync
                             } else {
                               const errData = await res.json();
-                              addNotification(errData.message || "Tự động check-in qua cổng lỗi", "error");
+                              addNotification(
+                                errData.message || (lang === 'vi' ? "Tự động check-in qua cổng lỗi" : (lang === 'zh' ? "自助扫码入门错误" : "Entrance check-in gate error")), 
+                                "error"
+                              );
                             }
                           } catch (e) {
-                            addNotification("Lỗi kết nối máy chủ check-in", "error");
+                            addNotification(
+                              lang === 'vi' ? "Lỗi kết nối máy chủ check-in" : (lang === 'zh' ? "连接扫码进门服务器错误" : "Check-in server connection error"), 
+                              "error"
+                            );
                           }
                         }}
                         className="w-full bg-[#CCFF00] hover:bg-white text-black font-black py-2.5 rounded-xl text-[9px] uppercase tracking-widest transition-colors cursor-pointer flex items-center justify-center gap-2 shadow-lg"
                       >
                         <QrCode className="w-4 h-4" />
-                        TỰ BAN CHECK-IN VÀO CỔNG PHÒNG
+                        {lang === 'vi' ? 'TỰ QUÉT MÃ VÀO CỔNG PHÒNG' : (lang === 'zh' ? '自助扫码入门' : 'SELF SCAN CHECK-IN')}
                       </button>
-                      <span className="block text-[7.5px] font-mono text-zinc-500 uppercase tracking-wider text-center mt-2 italic">NHẤN NÚT TRÊN ĐỂ GIẢ LẬP ĐIỂM DANH QUÉT MÃ CHÉC TẠI CỬA</span>
+                      <span className="block text-[7.5px] font-mono text-zinc-500 uppercase tracking-wider text-center mt-2 italic">
+                        {lang === 'vi' ? 'NHẤN NÚT TRÊN ĐỂ GIẢ LẬP ĐIỂM DANH QUÉT MÃ THẺ TẠI CỬA' : (lang === 'zh' ? '点击上方按钮模拟在门口扫描会员卡签到' : 'CLICK THE BUTTON ABOVE TO SIMULATE ENTRANCE GATE SCANNING')}
+                      </span>
                     </div>
                   </div>
 
@@ -6971,8 +6998,12 @@ export default function App() {
                       <div className="w-10 h-10 rounded-full bg-zinc-950/80 border border-white/10 flex items-center justify-center text-[#CCFF00] mb-2 shadow-xl">
                         <Lock className="w-5 h-5" />
                       </div>
-                      <span className="text-[10px] font-black uppercase tracking-wider text-white">QR Check-in bị khóa</span>
-                      <span className="text-[8.5px] font-mono text-zinc-500 uppercase tracking-widest mt-1 block leading-tight">Vui lòng đăng ký hội viên</span>
+                      <span className="text-[10px] font-black uppercase tracking-wider text-white">
+                        {lang === 'vi' ? 'QR Check-in bị khóa' : (lang === 'zh' ? '二维码进门已被锁' : 'QR Check-in Locked')}
+                      </span>
+                      <span className="text-[8.5px] font-mono text-zinc-500 uppercase tracking-widest mt-1 block leading-tight">
+                        {lang === 'vi' ? 'Vui lòng đăng ký hội viên' : (lang === 'zh' ? '请先注册会员购买套餐' : 'Please register as a member first')}
+                      </span>
                     </div>
                   )}
                 </div>
@@ -8117,10 +8148,10 @@ export default function App() {
         {/* BOTTOM TAB DECK (NO SIDEBARS AT ALL) */}
         <nav className="bg-black/90 backdrop-blur-2xl border-t border-white/10 px-4 py-2 justify-around shrink-0 relative z-40 select-none pb-4.5 flex items-center">
           {[
-            { id: "home", label: lang === 'vi' ? "Trang chủ" : "Home", icon: LayoutDashboard },
-            { id: "packages", label: lang === 'vi' ? "Gói tập" : "Packages", icon: CreditCard },
-            { id: "chatbot", label: "HLV AI", icon: Sparkles },
-            { id: "support", label: lang === 'vi' ? "Hỗ trợ" : "Support", icon: Users }
+            { id: "home", label: lang === 'vi' ? "Trang chủ" : (lang === 'zh' ? "主页" : "Home"), icon: LayoutDashboard },
+            { id: "packages", label: lang === 'vi' ? "Gói tập" : (lang === 'zh' ? "套餐" : "Packages"), icon: CreditCard },
+            { id: "chatbot", label: lang === 'vi' ? "HLV AI" : (lang === 'zh' ? "AI教练" : "AI Coach"), icon: Sparkles },
+            { id: "support", label: lang === 'vi' ? "Hỗ trợ" : (lang === 'zh' ? "支持" : "Support"), icon: Users }
           ].map((item) => {
             const IsActive = mobileActiveTab === item.id;
             return (
